@@ -17,10 +17,7 @@ export const RichText = ({ ...props }: RichTextProps) => {
           </ul>
         ),
         a: ({ children, ...props }) => (
-          <a
-            {...props}
-            className="hover:text-roxo transition-colors underline"
-          >
+          <a {...props} className="hover:text-roxo transition-colors underline">
             {children}
           </a>
         ),

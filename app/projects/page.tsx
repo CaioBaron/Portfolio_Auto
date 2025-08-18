@@ -34,7 +34,7 @@ const getPageData = async (): Promise<ProjectsPageData | null> => {
 }
 
 export default async function Projects() {
-  const data = await getPageData();
+  const data = await getPageData()
 
   // Verificação de segurança:
   // Se não houver dados ou se a propriedade 'projects' for nula,

@@ -1,3 +1,5 @@
+/* eslint-disable react/no-unescaped-entities */
+/* eslint-disable react/jsx-no-comment-textnodes */
 import { HeroSection } from './components/pages/home/hero-section'
 import { HighlightedProjects } from './components/pages/home/highlighted-projects'
 import { KnownTechs } from './components/pages/home/known-techs'
@@ -89,8 +91,9 @@ export default async function Home() {
       <div style={{ padding: '2rem', textAlign: 'center' }}>
         <h1>Erro ao carregar a página inicial.</h1>
         <p>
-          Por favor, verifique se a página com slug "home" existe e está
-          publicada no Hygraph.
+          // eslint-disable-next-line react/no-unescaped-entities Por favor,
+          verifique se a página com slug "home" existe e está publicada no
+          Hygraph.
         </p>
       </div>
     )

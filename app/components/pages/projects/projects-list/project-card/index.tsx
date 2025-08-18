@@ -7,7 +7,7 @@ type ProjectCardProps = {
 
 export const ProjectCard = ({ project }: ProjectCardProps) => {
   const technologies = project.technologies.map((x) => x.name).join(', ')
-  const imageUrl = project.thumbnail?.url;
+  const imageUrl = project.thumbnail?.url
 
   return (
     <div className="rounded-lg h-[436px] flex flex-col bg-gray-800 overflow-hidden group transition-all border-2 border-gray-800 hover:border-purple-900  opacity-70 hover:opacity-100">
