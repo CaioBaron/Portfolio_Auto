@@ -17,6 +17,7 @@ const getPageData = async (): Promise<HomePageData | null> => {
     
     
     
+    
     query PageInfoQuery {
       page(where: {slug: "home"}) {
         introduction {
@@ -75,7 +76,7 @@ const getPageData = async (): Promise<HomePageData | null> => {
   `
 
   try {
-    const data = await fetchHygraphQuery<HomePageData>(query, 10) // AQUI ESTÁ A CORREÇÃO
+    const data = await fetchHygraphQuery<HomePageData>(query, 10)
     return data
   } catch (error) {
     console.error('Erro ao buscar dados do Hygraph:', error)

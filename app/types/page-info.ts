@@ -1,6 +1,56 @@
 import type { RichTextContent } from '@graphcms/rich-text-types'
-import { KnownTech, Project } from './projects'
-import { WorkExperience } from './work-experience'
+
+export type KnownTech = {
+  iconSvg: string
+  name: string
+  startDate: Date
+}
+
+export type Technology = {
+  name: string
+}
+
+export type ProjectSection = {
+  title: string
+  image: {
+    url: string
+  }
+}
+
+export type Project = {
+  slug: string
+  thumbnail: {
+    url: string
+  }
+  title: string
+  shortDescription: string
+  technologies: Technology[]
+  pageThumbnail: {
+    url: string
+  }
+  sections: ProjectSection[]
+  description: {
+    raw: RichTextContent
+    text: string
+  }
+  liveProjectUrl?: string
+  githubUrl?: string
+}
+
+export type WorkExperience = {
+  companyLogo: {
+    url: string
+  }
+  role: string
+  companyName: string
+  companyUrl: string
+  startDate: Date
+  endDate: Date
+  description: {
+    raw: RichTextContent
+  }
+  technologies: Technology[]
+}
 
 export type Social = {
   url: string
@@ -11,10 +61,7 @@ export type HomePageInfo = {
   introduction: {
     raw: RichTextContent
   }
-  introTechnologies: {
-    name: string
-  }[]
-  technologies: KnownTech[]
+  introTechnologies: KnownTech[]
   profilePicture: {
     url: string
   }
@@ -23,24 +70,30 @@ export type HomePageInfo = {
   highlightProjects: Project[]
 }
 
-export type ProjectPageData = {
-  project: Project
+export type PageInfo = {
+  introduction: {
+    raw: RichTextContent
+  }
+  introTechnologies: KnownTech[]
+  profilePicture: {
+    url: string
+  }
+  socials: Social[]
+  knownTechs: KnownTech[]
+  highlightProjects: Project[]
 }
 
-export type ProjectsPageData = {
-  projects: Project[]
+export type HomePageData = {
+  page: PageInfo
+  workExperiences: WorkExperience[]
+}
+
+export type ProjectPageData = {
+  project: Project
 }
 
 export type ProjectsPageStaticData = {
   projects: {
     slug: string
   }[]
-}
-
-export type HomePageData = {
-  introTechnologies: {
-    name: string
-  }[]
-  page: HomePageInfo
-  workExperiences: WorkExperience[]
 }

@@ -3,7 +3,8 @@
 import { SectionTitle } from '@/app/components/section-title'
 import { KnownTech } from './known-tech'
 import { motion } from 'framer-motion'
-import { KnownTech as IKnownTech } from '@/app/types/projects'
+// CORRECTION: Import the KnownTech type from page-info.ts
+import { KnownTech as IKnownTech } from '@/app/types/page-info'
 
 type KnownTechsProps = {
   techs: IKnownTech[]

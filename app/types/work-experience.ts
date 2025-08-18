@@ -8,8 +8,8 @@ export type WorkExperience = {
   role: string
   companyName: string
   companyUrl: string
-  startDate: string
-  endDate: string
+  startDate: Date
+  endDate: Date
   technologies: Technology[]
   description: {
     raw: RichTextContent

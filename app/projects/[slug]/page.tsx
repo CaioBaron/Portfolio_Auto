@@ -1,6 +1,6 @@
 import { ProjectDetails } from '@/app/components/pages/project/project-details'
 import { ProjectSections } from '@/app/components/pages/project/project-sections'
-import { ProjectPageData, ProjectsPageStaticData } from '@/app/types/page-info'
+import { Project, ProjectsPageStaticData } from '@/app/types/page-info'
 import { fetchHygraphQuery } from '@/app/utils/fetch-hygraph-query'
 import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
@@ -11,10 +11,8 @@ type ProjectProps = {
   }
 }
 
-// A função agora retorna um objeto 'ProjectPageData'
-const getProjectDetails = async (
-  slug: string,
-): Promise<ProjectPageData | null> => {
+// A função agora retorna um objeto 'Project' ou 'null'
+const getProjectDetails = async (slug: string): Promise<Project | null> => {
   const query = `
     query ProjectQuery {
       project(where: {slug: "${slug}"}) {
@@ -45,13 +43,13 @@ const getProjectDetails = async (
     }
   `
 
-  const data = await fetchHygraphQuery<{ project: ProjectPageData }>(query, 10)
+  const data = await fetchHygraphQuery<{ project: Project }>(query, 10)
 
   // AQUI ESTÁ A CORREÇÃO: retorne o objeto 'project' aninhado
   return data?.project || null
 }
 
-export default async function Project({ params: { slug } }: ProjectProps) {
+export default async function ProjectPage({ params: { slug } }: ProjectProps) {
   const project = await getProjectDetails(slug)
 
   if (!project) {
