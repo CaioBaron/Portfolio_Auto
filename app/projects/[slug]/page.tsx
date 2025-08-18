@@ -11,7 +11,10 @@ type ProjectProps = {
   }
 }
 
-const getProjectDetails = async (slug: string) => {
+// A função agora retorna um objeto 'ProjectPageData'
+const getProjectDetails = async (
+  slug: string,
+): Promise<ProjectPageData | null> => {
   const query = `
     query ProjectQuery {
       project(where: {slug: "${slug}"}) {
