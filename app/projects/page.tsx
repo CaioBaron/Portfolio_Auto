@@ -1,6 +1,6 @@
 import { PageIntroduction } from '../components/pages/projects/page-introduction'
 import { ProjectsList } from '../components/pages/projects/projects-list'
-import { Project, ProjectPageData } from '../types/page-info'
+import { Projects, ProjectPageData } from '../types/page-info'
 import { fetchHygraphQuery } from '../utils/fetch-hygraph-query'
 
 export const metadata = {
@@ -37,7 +37,7 @@ export default async function ProjectsPage() {
   const data = await getPageData()
 
   // Verificação de segurança:
-  if (!data || !data.projects || data.projects.length === 0) {
+  if (!data || !data.project) {
     return (
       <>
         <PageIntroduction />
@@ -51,12 +51,12 @@ export default async function ProjectsPage() {
     )
   }
 
-  const { projects } = data
+  const { project } = data
 
   return (
     <>
       <PageIntroduction />
-      <ProjectsList projects={projects} />
+      <ProjectsList projects={[project]} />
     </>
   )
 }

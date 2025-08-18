@@ -67,7 +67,7 @@ export type HomePageInfo = {
   }
   socials: Social[]
   knownTechs: KnownTech[]
-  highlightProjects: Project[]
+  highlightProjects: Projects[]
 }
 
 export type PageInfo = {
@@ -80,7 +80,7 @@ export type PageInfo = {
   }
   socials: Social[]
   knownTechs: KnownTech[]
-  highlightProjects: Project[]
+  highlightProjects: Projects[]
 }
 
 export type HomePageData = {
@@ -89,7 +89,7 @@ export type HomePageData = {
 }
 
 export type ProjectPageData = {
-  project: Project
+  project: Projects
 }
 
 export type ProjectsPageStaticData = {

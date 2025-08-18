@@ -1,6 +1,6 @@
 import { ProjectDetails } from '@/app/components/pages/project/project-details'
 import { ProjectSections } from '@/app/components/pages/project/project-sections'
-import { Project, ProjectsPageStaticData } from '@/app/types/page-info'
+import { Projects, ProjectsPageStaticData } from '@/app/types/page-info'
 import { fetchHygraphQuery } from '@/app/utils/fetch-hygraph-query'
 import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
@@ -12,7 +12,7 @@ type ProjectProps = {
 }
 
 // A função agora retorna um objeto 'Project' ou 'null'
-const getProjectDetails = async (slug: string): Promise<Project | null> => {
+const getProjectDetails = async (slug: string): Promise<Projects | null> => {
   const query = `
     query ProjectQuery {
       project(where: {slug: "${slug}"}) {
