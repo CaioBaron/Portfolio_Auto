@@ -75,19 +75,17 @@ const getPageData = async (): Promise<HomePageData | null> => {
   `
 
   try {
-    // AQUI ESTÁ A CORREÇÃO: Adicione o tipo <HomePageData>
-    const data = await fetchHygraphQuery<HomePageData>(query, 10) // 1 dia
+    const data = await fetchHygraphQuery<HomePageData>(query, 10) // AQUI ESTÁ A CORREÇÃO
     return data
   } catch (error) {
     console.error('Erro ao buscar dados do Hygraph:', error)
-    return null // Retorna null em caso de erro
+    return null
   }
 }
 
 export default async function Home() {
   const data = await getPageData()
 
-  // Verifica se os dados são nulos. Se forem, renderiza uma mensagem de erro ou uma página de fallback.
   if (!data || !data.page) {
     return (
       <div style={{ padding: '2rem', textAlign: 'center' }}>
