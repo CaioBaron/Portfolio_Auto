@@ -43,7 +43,7 @@ const getProjectDetails = async (slug: string): Promise<Project | null> => {
     }
   `
 
-  const data = await fetchHygraphQuery<{ project: Project }>(query, 10)
+  const data = await fetchHygraphQuery<{ project: Projects }>(query, 10)
 
   // AQUI ESTÁ A CORREÇÃO: retorne o objeto 'project' aninhado
   return data?.project || null

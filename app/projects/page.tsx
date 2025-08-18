@@ -1,6 +1,6 @@
 import { PageIntroduction } from '../components/pages/projects/page-introduction'
 import { ProjectsList } from '../components/pages/projects/projects-list'
-import { ProjectPageData } from '../types/page-info'
+import { Project, ProjectPageData } from '../types/page-info'
 import { fetchHygraphQuery } from '../utils/fetch-hygraph-query'
 
 export const metadata = {
@@ -25,7 +25,6 @@ const getPageData = async (): Promise<ProjectPageData | null> => {
   `
 
   try {
-    // CORRECTION: Add the generic type <ProjectPageData>
     const data = await fetchHygraphQuery<ProjectPageData>(query, 10) // 1 day
     return data
   } catch (error) {
@@ -34,11 +33,11 @@ const getPageData = async (): Promise<ProjectPageData | null> => {
   }
 }
 
-export default async function Projects() {
+export default async function ProjectsPage() {
   const data = await getPageData()
 
   // Verificação de segurança:
-  if (!data || !data.project) {
+  if (!data || !data.projects || data.projects.length === 0) {
     return (
       <>
         <PageIntroduction />
@@ -52,12 +51,12 @@ export default async function Projects() {
     )
   }
 
-  const { project } = data
+  const { projects } = data
 
   return (
     <>
       <PageIntroduction />
-      <ProjectsList projects={[project]} />
+      <ProjectsList projects={projects} />
     </>
   )
 }
