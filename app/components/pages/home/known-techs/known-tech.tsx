@@ -20,7 +20,7 @@ export const KnownTech = ({ tech }: KnownTechProps) => {
         <CMSIcon icon={tech.iconSvg} />
       </div>
 
-      <span>{relativeTime} de experiência</span>
+      <span>{relativeTime} de prática</span>
     </div>
   )
 }
