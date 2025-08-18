@@ -17,7 +17,7 @@ export type ProjectSection = {
   }
 }
 
-export type Project = {
+export type Projects = {
   slug: string
   thumbnail: {
     url: string

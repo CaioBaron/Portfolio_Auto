@@ -1,13 +1,13 @@
 'use client'
 
-import { Project } from '@/app/types/projects'
+import { Projects } from '@/app/types/projects'
 import { ProjectCard } from './project-card'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { fadeUpAnimation } from '@/app/lib/animations'
 
 type ProjectsListProps = {
-  projects: Project[]
+  projects: Projects[]
 }
 
 export const ProjectsList = ({ projects }: ProjectsListProps) => {

@@ -1,8 +1,8 @@
-import { Project } from '@/app/types/projects'
+import { Projects } from '@/app/types/projects'
 import Image from 'next/image'
 
 type ProjectCardProps = {
-  project: Project
+  project: Projects
 }
 
 export const ProjectCard = ({ project }: ProjectCardProps) => {

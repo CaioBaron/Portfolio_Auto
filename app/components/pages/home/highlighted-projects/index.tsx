@@ -3,10 +3,10 @@ import { SectionTitle } from '@/app/components/section-title'
 import { ProjectCard } from './project-card'
 import { HiArrowNarrowRight } from 'react-icons/hi'
 import { Link } from '@/app/components/link'
-import { Project } from '@/app/types/projects'
+import { Projects } from '@/app/types/projects'
 
 type HighlightedProjectsProps = {
-  projects: Project[]
+  projects: Projects[]
 }
 
 export const HighlightedProjects = ({ projects }: HighlightedProjectsProps) => {

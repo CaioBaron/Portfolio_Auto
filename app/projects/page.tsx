@@ -1,13 +1,15 @@
 import { PageIntroduction } from '../components/pages/projects/page-introduction'
 import { ProjectsList } from '../components/pages/projects/projects-list'
-import { Projects, ProjectPageData } from '../types/page-info'
+import { Projects } from '../types/page-info'
 import { fetchHygraphQuery } from '../utils/fetch-hygraph-query'
 
 export const metadata = {
   title: 'Projetos',
 }
 
-const getPageData = async (): Promise<ProjectPageData | null> => {
+type ProjectsListPageData = { projects: Projects[] }
+
+const getPageData = async (): Promise<ProjectsListPageData | null> => {
   const query = `
     query ProjectsQuery {
       projects {
@@ -25,7 +27,7 @@ const getPageData = async (): Promise<ProjectPageData | null> => {
   `
 
   try {
-    const data = await fetchHygraphQuery<ProjectPageData>(query, 10) // 1 day
+    const data = await fetchHygraphQuery<ProjectsListPageData>(query, 10) // 1 day
     return data
   } catch (error) {
     console.error('Erro ao buscar projetos do Hygraph:', error)
@@ -37,7 +39,7 @@ export default async function ProjectsPage() {
   const data = await getPageData()
 
   // Verificação de segurança:
-  if (!data || !data.project) {
+  if (!data || !data.projects || data.projects.length === 0) {
     return (
       <>
         <PageIntroduction />
@@ -51,12 +53,12 @@ export default async function ProjectsPage() {
     )
   }
 
-  const { project } = data
+  const { projects } = data
 
   return (
     <>
       <PageIntroduction />
-      <ProjectsList projects={[project]} />
+      <ProjectsList projects={projects} />
     </>
   )
 }
