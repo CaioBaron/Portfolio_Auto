@@ -11,10 +11,7 @@ type ProjectProps = {
   }
 }
 
-// A função agora retorna um objeto 'ProjectPageData'
-const getProjectDetails = async (
-  slug: string,
-): Promise<ProjectPageData | null> => {
+const getProjectDetails = async (slug: string) => {
   const query = `
     query ProjectQuery {
       project(where: {slug: "${slug}"}) {
@@ -45,10 +42,9 @@ const getProjectDetails = async (
     }
   `
 
-  // Use a tipagem genérica para o retorno completo da query.
-  // data.project será do tipo ProjectPageData.
   const data = await fetchHygraphQuery<{ project: ProjectPageData }>(query, 10)
 
+  // AQUI ESTÁ A CORREÇÃO: retorne o objeto 'project' aninhado
   return data?.project || null
 }
 
