@@ -1,26 +1,30 @@
+'use client'
+
 import { SectionTitle } from '@/app/components/section-title'
 import { ExperienceItem } from './experience-item'
 import { WorkExperience as IWorkExperience } from '@/app/types/work-experience'
+import { useThemeLang } from '@/app/components/theme-lang-provider'
 
 type WorkExperienceProps = {
   experiences: IWorkExperience[]
 }
 
 export const WorkExperience = ({ experiences }: WorkExperienceProps) => {
+  const { t } = useThemeLang()
+
   return (
-    <section className="container py-16 flex gap-10 md:gap-4 lg:gap-16 flex-col md:flex-row">
-      <div className="max-w-[420px]">
+    <section className="container py-16 sm:py-24 flex gap-12 lg:gap-16 flex-col lg:flex-row relative">
+      <div className="w-full lg:max-w-[380px] lg:sticky lg:top-32 h-max">
         <SectionTitle
-          subtitle="experiências"
-          title="Experiência Profissional"
+          subtitle={t.experience.subtitle}
+          title={t.experience.title}
         />
-        <p className="text-gray-400 mt-6">
-          Estou sempre aberto a novos desafios e projetos emocionantes. Vamos
-          trabalhar juntos para criar soluções incríveis para sua empresa!
+        <p className="text-[var(--text-secondary)] mt-6 text-sm sm:text-base leading-relaxed font-mono">
+          {t.experience.intro}
         </p>
       </div>
 
-      <div className="flex flex-col gap-4">
+      <div className="flex-1 flex flex-col pt-2">
         {experiences?.map((experience) => (
           <ExperienceItem
             key={experience.companyName}

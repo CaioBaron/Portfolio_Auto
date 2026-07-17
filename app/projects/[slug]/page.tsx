@@ -11,7 +11,6 @@ type ProjectProps = {
   }
 }
 
-// A função agora retorna um objeto 'Project' ou 'null'
 const getProjectDetails = async (slug: string): Promise<Projects | null> => {
   const query = `
     query ProjectQuery {
@@ -43,10 +42,13 @@ const getProjectDetails = async (slug: string): Promise<Projects | null> => {
     }
   `
 
-  const data = await fetchHygraphQuery<{ project: Projects }>(query, 10)
-
-  // AQUI ESTÁ A CORREÇÃO: retorne o objeto 'project' aninhado
-  return data?.project || null
+  try {
+    const data = await fetchHygraphQuery<{ project: Projects }>(query, 10)
+    return data?.project || null
+  } catch (error) {
+    console.error(`Erro ao buscar projeto ${slug}:`, error)
+    return null
+  }
 }
 
 export default async function ProjectPage({ params: { slug } }: ProjectProps) {
@@ -73,15 +75,16 @@ export async function generateStaticParams() {
     }
   `
 
-  const data = await fetchHygraphQuery<ProjectsPageStaticData>(query)
-
-  if (!data || !data.projects) {
+  try {
+    const data = await fetchHygraphQuery<ProjectsPageStaticData>(query)
+    if (!data || !data.projects) {
+      return []
+    }
+    return data.projects
+  } catch (error) {
+    console.error('Erro ao buscar slugs para geração estática:', error)
     return []
   }
-
-  const { projects } = data
-
-  return projects
 }
 
 export async function generateMetadata({

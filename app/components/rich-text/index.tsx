@@ -1,7 +1,7 @@
-import { RichText as CMSRichText } from '@graphcms/rich-text-react-renderer'
-import { ComponentProps } from 'react'
+import { RichText as CMSRichText } from "@graphcms/rich-text-react-renderer";
+import { ComponentProps } from "react";
 
-type RichTextProps = ComponentProps<typeof CMSRichText>
+type RichTextProps = ComponentProps<typeof CMSRichText>;
 
 export const RichText = ({ ...props }: RichTextProps) => {
   return (
@@ -9,19 +9,27 @@ export const RichText = ({ ...props }: RichTextProps) => {
       {...props}
       renderers={{
         bold: ({ children }) => (
-          <b className="text-gray-50 font-medium">{children}</b>
+          <b className="text-[var(--text-primary)] font-semibold">{children}</b>
         ),
         ul: ({ children }) => (
-          <ul className="list-disc list-inside pl-2 flex flex-col gap-1">
+          <ul className="list-disc list-inside pl-2 flex flex-col gap-1 my-2">
             {children}
           </ul>
         ),
+        ol: ({ children }) => (
+          <ol className="list-decimal list-inside pl-2 flex flex-col gap-1 my-2">
+            {children}
+          </ol>
+        ),
         a: ({ children, ...props }) => (
-          <a {...props} className="hover:text-roxo transition-colors underline">
+          <a
+            {...props}
+            className="text-[var(--accent-primary)] hover:underline transition-all font-mono"
+          >
             {children}
           </a>
         ),
       }}
     />
-  )
-}
+  );
+};

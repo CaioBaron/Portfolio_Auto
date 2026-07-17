@@ -1,6 +1,6 @@
-'use client'
+"use client";
 
-import { Toaster as ToasterProvider } from 'react-hot-toast'
+import { Toaster as ToasterProvider } from "react-hot-toast";
 
 export const Toaster = () => {
   return (
@@ -9,25 +9,35 @@ export const Toaster = () => {
       toastOptions={{
         success: {
           style: {
-            background: '#5817e6',
-            color: '#fff',
+            background: "#0a192f",
+            color: "#00f2fe",
+            border: "1px solid #00f2fe",
+            boxShadow: "0 0 20px rgba(0, 242, 254, 0.3)",
+            fontFamily: "var(--font-plex-mono), monospace",
+            fontWeight: "600",
+            fontSize: "14px",
           },
           iconTheme: {
-            primary: '#fff',
-            secondary: '#5817e6',
+            primary: "#00f2fe",
+            secondary: "#0a192f",
           },
         },
         error: {
           style: {
-            background: '#ef4444',
-            color: '#fff',
+            background: "#0a192f",
+            color: "#f87171",
+            border: "1px solid #f87171",
+            boxShadow: "0 0 20px rgba(248, 113, 113, 0.3)",
+            fontFamily: "var(--font-plex-mono), monospace",
+            fontWeight: "600",
+            fontSize: "14px",
           },
           iconTheme: {
-            primary: '#fff',
-            secondary: '#ef4444',
+            primary: "#f87171",
+            secondary: "#0a192f",
           },
         },
       }}
     />
-  )
-}
+  );
+};

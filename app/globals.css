@@ -2,18 +2,51 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --bg-base: #060b13;
+  --bg-card: rgba(13, 22, 38, 0.75);
+  --accent-primary: #00f2fe;
+  --accent-secondary: #4facfe;
+  --accent-glow: rgba(0, 242, 254, 0.35);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --border-color: rgba(0, 242, 254, 0.18);
+}
+
 @layer base {
   body {
-    @apply bg-gray-900 text-gray-100
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    transition: background-color 0.4s ease, color 0.4s ease;
   }
 }
 
-.text-roxo {
-  color: #5817e6
+.text-accent {
+  color: var(--accent-primary);
+}
+
+.bg-accent {
+  background-color: var(--accent-primary);
+}
+
+.border-accent {
+  border-color: var(--border-color);
+}
+
+.glass-panel {
+  background-color: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-color);
+}
+
+.shadow-button,
+.shadow-accent {
+  box-shadow: 0px 0px 25px 3px var(--accent-glow);
 }
 
 .container {
-  @apply mx-auto w-full max-w-[1200px] px-6
+  @apply mx-auto w-full max-w-[1200px] px-6;
 }
 
 *::-webkit-scrollbar {
@@ -21,11 +54,23 @@
 }
 
 *::-webkit-scrollbar-track {
-  background: #374151;
-  border-radius: 5px;
+  background: var(--bg-base);
 }
 
 *::-webkit-scrollbar-thumb {
-  background-color: #5817e6;
+  background-color: var(--accent-primary);
   border-radius: 14px;
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 12s linear infinite;
 }

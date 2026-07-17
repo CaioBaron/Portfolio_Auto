@@ -7,7 +7,7 @@ export const Button = ({ children, className, ...props }: ButtonProps) => {
   return (
     <button
       className={cn(
-        'bg-purple-600 py-3 px-4 rounded-lg text-gray-50 flex justify-center items-center gap-2 hover:bg-purple-500 transition-all disabled:opacity-50',
+        'bg-[var(--accent-primary)] py-3 px-6 rounded-xl text-black font-bold flex justify-center items-center gap-2 hover:opacity-90 hover:shadow-[0_0_25px_var(--accent-glow)] transition-all duration-300 disabled:opacity-50 cursor-pointer',
         className,
       )}
       {...props}

@@ -1,7 +1,6 @@
 'use client'
 
 import { TbArrowNarrowUp } from 'react-icons/tb'
-import { Button } from '../button'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useCallback, useEffect, useState } from 'react'
 
@@ -25,17 +24,18 @@ export const BackToTop = () => {
     <AnimatePresence>
       {show && (
         <motion.div
-          className="fixed right-4 bottom-4 z-20"
-          initial={{ opacity: 0, right: -10 }}
-          animate={{ opacity: 1, right: 16 }}
-          exit={{ opacity: 0, right: -10 }}
+          className="fixed right-6 bottom-6 z-40"
+          initial={{ opacity: 0, scale: 0.5 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 0.5 }}
         >
-          <Button
+          <button
             onClick={scrollToTop}
-            className="shadow-lg shadow-purple-400/20"
+            title="Voltar ao topo / Back to top"
+            className="w-12 h-12 rounded-full bg-[var(--accent-primary)] text-black flex items-center justify-center shadow-[0_0_20px_var(--accent-glow)] hover:scale-110 transition-transform active:scale-95 font-bold cursor-pointer"
           >
-            <TbArrowNarrowUp size={20} />
-          </Button>
+            <TbArrowNarrowUp size={24} />
+          </button>
         </motion.div>
       )}
     </AnimatePresence>

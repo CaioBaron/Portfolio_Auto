@@ -12,12 +12,12 @@ type ProjectsListProps = {
 
 export const ProjectsList = ({ projects }: ProjectsListProps) => {
   return (
-    <section className="container py-32 grid grid-cols-1 sm:grid-cols-[repeat(auto-fit,minmax(350px,1fr))] gap-x-4 gap-y-6">
-      {projects.map((project, i) => (
+    <section className="container py-20 grid grid-cols-1 sm:grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-6 sm:gap-8">
+      {projects?.map((project, i) => (
         <motion.div
-          key={i}
+          key={project.slug || i}
           {...fadeUpAnimation}
-          transition={{ duration: 0.5, delay: i * 0.1 }}
+          transition={{ duration: 0.4, delay: i * 0.08 }}
         >
           <Link href={`/projects/${project.slug}`}>
             <ProjectCard project={project} />
