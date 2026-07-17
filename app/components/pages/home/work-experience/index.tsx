@@ -1,16 +1,16 @@
-'use client'
+"use client";
 
-import { SectionTitle } from '@/app/components/section-title'
-import { ExperienceItem } from './experience-item'
-import { WorkExperience as IWorkExperience } from '@/app/types/work-experience'
-import { useThemeLang } from '@/app/components/theme-lang-provider'
+import { SectionTitle } from "@/app/components/section-title";
+import { ExperienceItem } from "./experience-item";
+import { WorkExperience as IWorkExperience } from "@/app/types/work-experience";
+import { useThemeLang } from "@/app/components/theme-lang-provider";
 
 type WorkExperienceProps = {
-  experiences: IWorkExperience[]
-}
+  experiences: IWorkExperience[];
+};
 
 export const WorkExperience = ({ experiences }: WorkExperienceProps) => {
-  const { t } = useThemeLang()
+  const { t } = useThemeLang();
 
   return (
     <section className="container py-16 sm:py-24 flex gap-12 lg:gap-16 flex-col lg:flex-row relative">
@@ -33,5 +33,5 @@ export const WorkExperience = ({ experiences }: WorkExperienceProps) => {
         ))}
       </div>
     </section>
-  )
-}
+  );
+};

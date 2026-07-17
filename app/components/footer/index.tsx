@@ -1,10 +1,10 @@
-'use client'
+"use client";
 
-import { IoMdHeart } from 'react-icons/io'
-import { useThemeLang } from '@/app/components/theme-lang-provider'
+import { IoMdHeart } from "react-icons/io";
+import { useThemeLang } from "@/app/components/theme-lang-provider";
 
 export const Footer = () => {
-  const { t } = useThemeLang()
+  const { t } = useThemeLang();
 
   return (
     <footer className="py-8 w-full flex flex-col sm:flex-row items-center justify-between px-8 border-t border-[var(--border-color)] text-[var(--text-secondary)]">
@@ -22,5 +22,5 @@ export const Footer = () => {
         © {new Date().getFullYear()} Caio Baron.
       </span>
     </footer>
-  )
-}
+  );
+};

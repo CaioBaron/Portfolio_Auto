@@ -1,15 +1,15 @@
 /* eslint-disable react/no-unescaped-entities */
 /* eslint-disable react/jsx-no-comment-textnodes */
-import { HeroSection } from './components/pages/home/hero-section'
-import { HighlightedProjects } from './components/pages/home/highlighted-projects'
-import { KnownTechs } from './components/pages/home/known-techs'
-import { WorkExperience } from './components/pages/home/work-experience'
-import { HomePageData } from './types/page-info'
-import { fetchHygraphQuery } from './utils/fetch-hygraph-query'
+import { HeroSection } from "./components/pages/home/hero-section";
+import { HighlightedProjects } from "./components/pages/home/highlighted-projects";
+import { KnownTechs } from "./components/pages/home/known-techs";
+import { WorkExperience } from "./components/pages/home/work-experience";
+import { HomePageData } from "./types/page-info";
+import { fetchHygraphQuery } from "./utils/fetch-hygraph-query";
 
 export const metadata = {
-  title: 'Home',
-}
+  title: "Home",
+};
 
 const getPageData = async (): Promise<HomePageData | null> => {
   const query = `
@@ -73,23 +73,23 @@ const getPageData = async (): Promise<HomePageData | null> => {
       
       
   
-  `
+  `;
 
   try {
-    const data = await fetchHygraphQuery<HomePageData>(query, 10)
-    return data
+    const data = await fetchHygraphQuery<HomePageData>(query, 10);
+    return data;
   } catch (error) {
-    console.error('Erro ao buscar dados do Hygraph:', error)
-    return null
+    console.error("Erro ao buscar dados do Hygraph:", error);
+    return null;
   }
-}
+};
 
 export default async function Home() {
-  const data = await getPageData()
+  const data = await getPageData();
 
   if (!data || !data.page) {
     return (
-      <div style={{ padding: '2rem', textAlign: 'center' }}>
+      <div style={{ padding: "2rem", textAlign: "center" }}>
         <h1>Erro ao carregar a página inicial.</h1>
         <p>
           // eslint-disable-next-line react/no-unescaped-entities Por favor,
@@ -97,10 +97,10 @@ export default async function Home() {
           Hygraph.
         </p>
       </div>
-    )
+    );
   }
 
-  const { page: pageData, workExperiences } = data
+  const { page: pageData, workExperiences } = data;
 
   return (
     <>
@@ -109,5 +109,5 @@ export default async function Home() {
       <HighlightedProjects projects={pageData.highlightProjects} />
       <WorkExperience experiences={workExperiences} />
     </>
-  )
+  );
 }

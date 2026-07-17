@@ -4,11 +4,11 @@
 
 ## ⚙️ Technologies
 
-* Next.js 13
-* TypeScript
-* TailwindCSS
-* Framer Motion
-* Hygraph CMS
+- Next.js 13
+- TypeScript
+- TailwindCSS
+- Framer Motion
+- Hygraph CMS
 
 &nbsp;
 

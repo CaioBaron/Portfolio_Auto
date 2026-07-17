@@ -1,14 +1,14 @@
-'use client'
+"use client";
 
-import { Projects } from '@/app/types/projects'
-import { ProjectCard } from './project-card'
-import { motion } from 'framer-motion'
-import Link from 'next/link'
-import { fadeUpAnimation } from '@/app/lib/animations'
+import { Projects } from "@/app/types/projects";
+import { ProjectCard } from "./project-card";
+import { motion } from "framer-motion";
+import Link from "next/link";
+import { fadeUpAnimation } from "@/app/lib/animations";
 
 type ProjectsListProps = {
-  projects: Projects[]
-}
+  projects: Projects[];
+};
 
 export const ProjectsList = ({ projects }: ProjectsListProps) => {
   return (
@@ -25,5 +25,5 @@ export const ProjectsList = ({ projects }: ProjectsListProps) => {
         </motion.div>
       ))}
     </section>
-  )
-}
+  );
+};

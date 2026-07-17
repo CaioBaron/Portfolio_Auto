@@ -1,17 +1,17 @@
-'use client'
+"use client";
 
-import { SectionTitle } from '@/app/components/section-title'
-import { KnownTech } from './known-tech'
-import { KnownTech as IKnownTech } from '@/app/types/projects'
-import { motion } from 'framer-motion'
-import { useThemeLang } from '@/app/components/theme-lang-provider'
+import { SectionTitle } from "@/app/components/section-title";
+import { KnownTech } from "./known-tech";
+import { KnownTech as IKnownTech } from "@/app/types/projects";
+import { motion } from "framer-motion";
+import { useThemeLang } from "@/app/components/theme-lang-provider";
 
 type KnownTechsProps = {
-  techs: IKnownTech[]
-}
+  techs: IKnownTech[];
+};
 
 export const KnownTechs = ({ techs }: KnownTechsProps) => {
-  const { t } = useThemeLang()
+  const { t } = useThemeLang();
 
   return (
     <section className="container py-16 sm:py-24 relative">
@@ -31,5 +31,5 @@ export const KnownTechs = ({ techs }: KnownTechsProps) => {
         ))}
       </div>
     </section>
-  )
-}
+  );
+};

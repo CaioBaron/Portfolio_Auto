@@ -1,63 +1,63 @@
-import { NextResponse } from 'next/server'
-import nodemailer from 'nodemailer'
-import { z } from 'zod'
+import { NextResponse } from "next/server";
+import nodemailer from "nodemailer";
+import { z } from "zod";
 
 const bodySchema = z.object({
-  name: z.string().min(1, 'Nome é obrigatório'),
-  email: z.string().email('E-mail inválido'),
-  message: z.string().min(1, 'Mensagem é obrigatória'),
-})
+  name: z.string().min(1, "Nome é obrigatório"),
+  email: z.string().email("E-mail inválido"),
+  message: z.string().min(1, "Mensagem é obrigatória"),
+});
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json()
-    const validationResult = bodySchema.safeParse(body)
+    const body = await request.json();
+    const validationResult = bodySchema.safeParse(body);
 
     if (!validationResult.success) {
       return NextResponse.json(
         {
           success: false,
-          message: 'Dados inválidos enviados na requisição.',
+          message: "Dados inválidos enviados na requisição.",
           errors: validationResult.error.format(),
         },
-        { status: 400 },
-      )
+        { status: 400 }
+      );
     }
 
-    const { name, email, message } = validationResult.data
+    const { name, email, message } = validationResult.data;
 
-    const smtpEmail = process.env.SMTP_EMAIL
-    const rawPassword = process.env.SMTP_PASSWORD || ''
-    const smtpPassword = rawPassword.replace(/\s+/g, '')
-    const smtpDestination = process.env.SMTP_DESTINATION || smtpEmail
-    const smtpPort = Number(process.env.SMTP_PORT || 465)
+    const smtpEmail = process.env.SMTP_EMAIL;
+    const rawPassword = process.env.SMTP_PASSWORD || "";
+    const smtpPassword = rawPassword.replace(/\s+/g, "");
+    const smtpDestination = process.env.SMTP_DESTINATION || smtpEmail;
+    const smtpPort = Number(process.env.SMTP_PORT || 465);
 
-    const ticketId = `PORT-${Date.now().toString().slice(-8).toUpperCase()}`
+    const ticketId = `PORT-${Date.now().toString().slice(-8).toUpperCase()}`;
 
     if (!smtpEmail || !smtpPassword) {
       console.warn(
-        `[Ticket #${ticketId}] CREDENCIAIS SMTP NÃO CONFIGURADAS no .env! Executando em Modo Simulação.`,
-      )
-      await new Promise((resolve) => setTimeout(resolve, 1000))
+        `[Ticket #${ticketId}] CREDENCIAIS SMTP NÃO CONFIGURADAS no .env! Executando em Modo Simulação.`
+      );
+      await new Promise((resolve) => setTimeout(resolve, 1000));
       return NextResponse.json(
         {
           success: true,
           message: `Mensagem simulada com êxito! Ticket #${ticketId}. Configure SMTP_EMAIL e SMTP_PASSWORD no .env para envio real.`,
           ticket_id: ticketId,
         },
-        { status: 200 },
-      )
+        { status: 200 }
+      );
     }
 
     const transporter = nodemailer.createTransport({
-      host: 'smtp.gmail.com',
+      host: "smtp.gmail.com",
       port: smtpPort,
       secure: smtpPort === 465,
       auth: {
         user: smtpEmail,
         pass: smtpPassword,
       },
-    })
+    });
 
     const htmlBody = `
       <!DOCTYPE html>
@@ -73,7 +73,7 @@ export async function POST(request: Request) {
             
             <p style="font-size: 14px; color: #cbd5e1; margin-top: 20px;">Mensagem enviada:</p>
             <div style="background-color: #020617; padding: 18px; border-radius: 10px; border-left: 4px solid #00f2fe; color: #e2e8f0; line-height: 1.6; margin: 12px 0;">
-              ${message.replace(/\n/g, '<br>')}
+              ${message.replace(/\n/g, "<br>")}
             </div>
             
             <hr style="border: none; border-top: 1px solid rgba(255,255,255,0.1); margin: 25px 0;" />
@@ -83,7 +83,7 @@ export async function POST(request: Request) {
           </div>
         </body>
       </html>
-    `
+    `;
 
     const mailOptions: nodemailer.SendMailOptions = {
       from: `"Portfólio Caio Baron" <${smtpEmail}>`,
@@ -91,36 +91,36 @@ export async function POST(request: Request) {
       replyTo: email,
       subject: `🚀 [Portfólio Contato #${ticketId}] ${name}`,
       html: htmlBody,
-    }
+    };
 
     if (email !== smtpDestination) {
-      mailOptions.cc = email
+      mailOptions.cc = email;
     }
 
-    await transporter.sendMail(mailOptions)
+    await transporter.sendMail(mailOptions);
     console.log(
-      `[Ticket #${ticketId}] E-mail REAL disparado com sucesso via Nodemailer para: ${smtpDestination}`,
-    )
+      `[Ticket #${ticketId}] E-mail REAL disparado com sucesso via Nodemailer para: ${smtpDestination}`
+    );
 
     return NextResponse.json(
       {
         success: true,
         message:
-          'Sua mensagem foi processada e enviada com sucesso ao meu e-mail!',
+          "Sua mensagem foi processada e enviada com sucesso ao meu e-mail!",
         ticket_id: ticketId,
       },
-      { status: 200 },
-    )
+      { status: 200 }
+    );
   } catch (error: any) {
-    console.error('[NextAPI] Erro ao disparar e-mail via Nodemailer:', error)
+    console.error("[NextAPI] Erro ao disparar e-mail via Nodemailer:", error);
 
-    let errorMessage = 'Falha ao enviar mensagem via provedor SMTP.'
-    if(
+    let errorMessage = "Falha ao enviar mensagem via provedor SMTP.";
+    if (
       error?.responseCode === 535 ||
-      (error?.message && error.message.includes('535'))
+      (error?.message && error.message.includes("535"))
     ) {
       errorMessage =
-        'Erro de Autenticação no Gmail (535): Verifique se a Verificação em 2 Etapas está ativa e se a Senha de App no .env está correta.'
+        "Erro de Autenticação no Gmail (535): Verifique se a Verificação em 2 Etapas está ativa e se a Senha de App no .env está correta.";
     }
 
     return NextResponse.json(
@@ -128,7 +128,7 @@ export async function POST(request: Request) {
         success: false,
         message: errorMessage,
       },
-      { status: 502 },
-    )
+      { status: 502 }
+    );
   }
 }

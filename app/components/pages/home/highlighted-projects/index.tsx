@@ -1,19 +1,19 @@
-'use client'
+"use client";
 
-import { HorizontalDivider } from '@/app/components/divider/horizontal'
-import { SectionTitle } from '@/app/components/section-title'
-import { ProjectCard } from './project-card'
-import { Link } from '@/app/components/link'
-import { HiArrowNarrowRight } from 'react-icons/hi'
-import { Projects } from '@/app/types/projects'
-import { useThemeLang } from '@/app/components/theme-lang-provider'
+import { HorizontalDivider } from "@/app/components/divider/horizontal";
+import { SectionTitle } from "@/app/components/section-title";
+import { ProjectCard } from "./project-card";
+import { Link } from "@/app/components/link";
+import { HiArrowNarrowRight } from "react-icons/hi";
+import { Projects } from "@/app/types/projects";
+import { useThemeLang } from "@/app/components/theme-lang-provider";
 
 type HighlightedProjectsProps = {
-  projects: Projects[]
-}
+  projects: Projects[];
+};
 
 export const HighlightedProjects = ({ projects }: HighlightedProjectsProps) => {
-  const { t } = useThemeLang()
+  const { t } = useThemeLang();
 
   return (
     <section className="container py-16 sm:py-24 relative">
@@ -38,5 +38,5 @@ export const HighlightedProjects = ({ projects }: HighlightedProjectsProps) => {
         </div>
       </div>
     </section>
-  )
-}
+  );
+};

@@ -1,22 +1,22 @@
-'use client'
+"use client";
 
-import { CMSIcon } from '@/app/components/cms-icon'
-import { KnownTech as IKnownTech } from '@/app/types/projects'
-import { getRelativeTimeString } from '@/app/utils/get-relative-time'
-import { useThemeLang } from '@/app/components/theme-lang-provider'
+import { CMSIcon } from "@/app/components/cms-icon";
+import { KnownTech as IKnownTech } from "@/app/types/projects";
+import { getRelativeTimeString } from "@/app/utils/get-relative-time";
+import { useThemeLang } from "@/app/components/theme-lang-provider";
 
 type KnownTechProps = {
-  tech: IKnownTech
-}
+  tech: IKnownTech;
+};
 
 export const KnownTech = ({ tech }: KnownTechProps) => {
-  const { lang, t } = useThemeLang()
-  const locale = lang === 'PT' ? 'pt-BR' : 'en-US'
+  const { lang, t } = useThemeLang();
+  const locale = lang === "PT" ? "pt-BR" : "en-US";
 
   const relativeTime = getRelativeTimeString(
     new Date(tech.startDate),
-    locale,
-  ).replace('há ', '')
+    locale
+  ).replace("há ", "");
 
   return (
     <div className="p-6 rounded-2xl glass-panel flex flex-col gap-3 hover:border-[var(--accent-primary)] hover:shadow-[0_0_20px_var(--accent-glow)] transition-all duration-300 hover:-translate-y-1.5 group">
@@ -33,5 +33,5 @@ export const KnownTech = ({ tech }: KnownTechProps) => {
         {relativeTime} {t.techs.experience}
       </span>
     </div>
-  )
-}
+  );
+};
